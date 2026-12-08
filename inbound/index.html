@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Incode Inbound SDR</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: interview prep for an Inbound SDR role, read by the candidate and possibly shared
+   IDEA a sales-ops binder: scorecard, call guide, CRM record, the way an SDR team documents its game
+   PICTURE on KPIs: the inbound funnel of an example month, drawn as bars with conversion between stages
+   COLOUR white ground, near-black ink, Incode-like blue as the one working colour, green/amber only for status
+   TYPE Schibsted Grotesk display + Inter text
+   LAYOUT title and tabs across the top; each tab opens with its finding, then the working content in two columns, one on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1118);--ink:light-dark(#141821,#e8ebf3);--mut:light-dark(#5a6275,#9aa3b8);--line:light-dark(#e2e5ec,#262c3b);--soft:light-dark(#f3f5fa,#161b27);--acc:light-dark(#2f4ae0,#7d93ff);--acc-soft:light-dark(#e8ecff,#1d2547);--ok:light-dark(#1e7a46,#5fd197);--warn:light-dark(#a15c00,#f0b35a);--bad:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+header.band{padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}
+h1,h2,h3{font-family:"Schibsted Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(24px,3vw,32px);max-width:28ch}
+h3{font-size:19px}
+.sub{color:var(--mut);margin:6px 0 0;max-width:62ch}
+nav{display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;max-width:100%;overflow-x:auto}
+nav a{padding:8px 14px;white-space:nowrap;border-radius:999px;color:var(--mut);text-decoration:none;font-weight:500;font-size:15px}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-bottom:32px}
+.lead p{margin:10px 0 0;color:var(--mut);max-width:60ch}
+.note{font-size:13px;color:var(--mut)}
+.funnel{display:flex;flex-direction:column;gap:6px}
+.st{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:14px}
+.st .t{height:30px;border-radius:0 4px 4px 0;background:var(--acc);transition:filter .15s}
+.st:hover .t{filter:brightness(1.15)}
+.st .v{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cv{grid-column:2/4;font-size:12.5px;color:var(--mut);padding-left:4px;margin:-2px 0 2px}
+.cv b{color:var(--ink);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.fig1{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fig1 b{display:block;font-family:"Schibsted Grotesk",sans-serif;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+.fig1 span{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-weight:600}
+td.tg{white-space:nowrap;font-weight:600;color:var(--acc)}
+tr.grp td{background:var(--soft);font-family:"Schibsted Grotesk",sans-serif;font-weight:700;font-size:15px;padding-block:8px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.card ul,.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.card .lis{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.card .lis b{color:var(--ink)}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;margin-right:8px;vertical-align:1px}
+.flow{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.flow li{background:var(--acc-soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.flow li b{display:block;font-family:"Schibsted Grotesk",sans-serif;font-size:16px;margin-bottom:2px}
+q{font-style:italic}
+.rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.recd{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.recd h3{padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.tag{font-family:Inter,sans-serif;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;letter-spacing:0}
+.tag.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.tag.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.tag.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);font-size:14px}
+dt,dd{margin:0;padding:8px 16px;border-bottom:1px solid var(--line)}
+dt{color:var(--mut)}
+dd.miss{color:var(--bad)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:32px}
+.steps div{border-left:3px solid var(--acc);padding:4px 0 4px 12px;font-size:14px}
+.steps b{display:block;font-size:15px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;font:14px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+section+section{margin-top:40px}
+.funnel .st span:first-child{font-size:13.5px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.prod .card b.big{font-family:"Schibsted Grotesk",sans-serif;font-size:20px}
+.when{font-size:12.5px;font-weight:600;color:var(--acc)}
+.stage{margin-top:28px}
+.stage h3{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.stage h3 small{font-family:Inter,sans-serif;font-size:13px;color:var(--mut);font-weight:500}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qs .card p{margin:0}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.prod,.cmp,.qs,.rules{grid-template-columns:1fr}}
+@media(max-width:900px){.lead,.cols,.rec{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 8px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:500}.stack tr.grp td{display:block}.stack tr.grp td::before{content:none}.st{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.5em}.flow,.steps{grid-template-columns:1fr}dl{grid-template-columns:1fr}dt{border-bottom:0;padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.st .t{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap top">
+  <div><h1>Incode Inbound SDR</h1><p class="sub">Prep for the Inbound Sales Development Representative role, EMEA: KPIs, discovery, Salesforce hygiene and Incode's 2026 product line.</p></div>
+  <nav aria-label="Sections"><a href="#kpis" data-v="kpis">KPIs</a><a href="#discovery" data-v="discovery">Discovery</a><a href="#crm" data-v="crm">Salesforce</a><a href="#product" data-v="product">Product</a></nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<div id="v-kpis">
+  <div class="lead">
+    <div>
+      <h2>Top inbound SDRs track pipeline the AE accepts, not just calls</h2>
+      <p>Three layers: speed gets you the conversation, activity keeps every lead moving, and conversion shows the meetings were worth the AE's time. The funnel shows one month at the benchmark rates below.</p>
+      <div class="figs" style="margin-top:20px" id="figs"></div>
+    </div>
+    <div>
+      <div class="funnel" id="funnel" role="img" aria-label="Example month inbound funnel at benchmark rates"></div>
+      <p class="note" style="margin-top:10px">Example month: 100 leads worked, 20% lead-to-meeting, 85% show rate, 70% AE acceptance.</p>
+    </div>
+  </div>
+  <div class="scroll"><table class="stack" id="kpi"><thead><tr><th>KPI</th><th>Formula</th><th>2026 inbound benchmark</th><th>Why it matters at Incode</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" style="margin-top:10px">Benchmarks are commonly cited B2B SaaS inbound figures, not Incode's own targets. Ask the team what good looks like for EMEA.</p>
+</div>
+
+<div id="v-discovery" hidden>
+  <div class="lead">
+    <div><h2>Five stages, mapped to Incode's EMEA qualification criteria</h2>
+    <p>Open with context, find the trigger, dig into the pain, size it for EMEA, then confirm who decides, when and with what budget. Close on a dated demo with the AE.</p></div>
+    <ol class="flow" style="margin:0;grid-template-columns:1fr" id="flowlist"></ol>
+  </div>
+  <div id="stages"></div>
+</div>
+
+<div id="v-crm" hidden>
+  <div class="lead">
+    <div><h2>Salesforce as a revenue engine: check ownership first, log within 15 minutes, never leave a lead without a next step</h2>
+    <p>One inbound lead before and after a good day of work, the pre-call ownership check, the structured note the AE receives, and the rules that keep the queue clean.</p></div>
+    <div class="figs" id="crmfigs"></div>
+  </div>
+  <div class="rec">
+    <div class="recd"><h3>Lead before <span class="tag bad">Stalled</span></h3><dl id="before"></dl></div>
+    <div class="recd"><h3>Lead after <span class="tag ok">Ready for handoff</span></h3><dl id="after"></dl></div>
+  </div>
+  <section><h3 style="margin-bottom:12px">Pre-call ownership check</h3>
+  <div class="steps"><div><b>1 · Account owner</b>Search company, domain and website. If owned, add as contact and tell the owner.</div><div><b>2 · Open opportunities</b>If one exists, log on it and route to its owner. Never duplicate.</div><div><b>3 · Recent Gong calls</b>Check who spoke to them last and what was said.</div><div><b>4 · Parent and subsidiaries</b>Check the group: a subsidiary may sit under an owned parent.</div></div></section>
+  <section><h3 style="margin-bottom:12px">Structured discovery note <small class="note" style="font-weight:400">· logged within 15 minutes of the call</small></h3>
+<pre id="note"></pre>
+  <p class="note" style="margin-top:8px">Example only: the company and people are not real.</p></section>
+  <section><h3 style="margin-bottom:12px">Stalled queue hygiene rules</h3>
+  <div class="rules"><div class="card"><b>No open lead without a future next-step date</b><p style="margin:0">Every lead in Open or Working has a dated next step. A past date or none puts it on today's re-engage list.</p></div><div class="card"><b>6 touches in 14 days, then Nurture with a reason</b><p style="margin:0">Unresponsive form fills get a 6-touch multi-channel cadence over 14 days, then move to Nurture with a clear reason code.</p></div></div>
+  <p class="note" style="margin:16px 0 10px">Weekly audit list view: my open inbound leads with no activity in 14+ days, no next step, or a past next-step date. Example rows.</p>
+  <div class="scroll"><table class="stack" id="audit"><thead><tr><th>Lead</th><th>Status</th><th>Last touch</th><th>Problem</th><th>Action</th></tr></thead><tbody></tbody></table></div></section>
+</div>
+
+<div id="v-product" hidden>
+  <div class="lead">
+    <div><h2>Incode's 2026 line: verify the person, share fraud signals, and now verify the agent</h2>
+    <p>Three products an inbound lead may ask about, and one-line positioning against the vendors they are most likely comparing.</p></div>
+    <div class="figs" id="pfigs"></div>
+  </div>
+  <div class="prod" id="prods"></div>
+  <section><h3 style="margin-bottom:12px">When they're comparing vendors</h3>
+  <div class="cmp" id="cmp"></div>
+  <p class="note" style="margin-top:10px">Stay respectful of competitors: lead with what Incode does well, not what others lack. Check every claim against Incode's current materials before using it.</p></section>
+</div>
+
+</div></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* funnel: 100 leads at benchmark rates */
+const F=[["Inbound leads worked",100],["Meetings booked",20],["Meetings held",17],["Accepted by AE (SQL)",12]];
+$("#funnel").innerHTML=F.map((f,i)=>{const cv=i?`<div class="cv">↓ <b>${Math.round(f[1]/F[i-1][1]*100)}%</b> convert</div>`:"";return cv+`<div class="st" title="${esc(f[0])}: ${f[1]}"><span>${esc(f[0])}</span><div class="t" style="width:${Math.max(3,f[1])}%"></div><span class="v">${f[1]}</span></div>`}).join("");
+$("#figs").innerHTML=[["< 5 min","speed-to-lead"],["15–25%","lead to meeting"],["60–75%","AE acceptance"],["17–21","held meetings a month"]].map(x=>`<div class="fig1"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+const K=[
+["Speed",[["Speed-to-lead","Time from form fill to first live touch","< 5 minutes (conversion drops 80%+ after 5 minutes)","Hot demo requests are comparing vendors right now. The first responder wins 35–50% of deals."]]],
+["Activity",[["Daily multi-channel touches","Calls + personalized emails + LinkedIn","30–50 calls + 25–40 tailored emails a day","Covers fresh inbound requests and re-engaging stalled soft leads."]]],
+["Efficiency",[["Lead-to-meeting rate","Qualified meetings booked ÷ inbound leads worked","15–25% overall (35–50%+ on demo requests)","How well you turn raw form fills into real discovery conversations."],["Meeting show rate","Meetings held ÷ meetings booked","80–85%","Driven by tight calendar invites, agenda confirmation and bringing the right stakeholders."]]],
+["Quality",[["SAL / SQL acceptance rate","AE-accepted opportunities ÷ meetings held","60–75%","The #1 metric AEs judge you on. Proves you aren't handing over unqualified meetings."]]],
+["Impact",[["Monthly qualified meetings and pipeline","Held SQLs and € pipeline generated","17–21 held meetings a month (~€300K+ pipeline)","Direct contribution to EMEA revenue growth."]]]];
+$("#kpi tbody").innerHTML=K.map(g=>`<tr class="grp"><td colspan="4">${esc(g[0])}</td></tr>`+g[1].map(r=>`<tr><td class="k" data-l="KPI">${esc(r[0])}</td><td data-l="Formula">${esc(r[1])}</td><td class="tg" data-l="Benchmark" style="white-space:normal">${esc(r[2])}</td><td data-l="Why">${esc(r[3])}</td></tr>`).join("")).join("");
+/* discovery */
+const S=[
+["Context opener and agenda","45 seconds","Opens",[["Demo request","Hi [Name], Stefan from Incode, following up on your note about [KYC / onboarding]. I took a quick look at [Company] before calling. Do you have 10 minutes so I can make sure we point you to the right setup?"],["Soft lead re-engagement","Hi [Name], Stefan at Incode. I saw you checked out our [TrustGraph / AI fraud report] recently. With EMEA [fintechs / marketplaces] tightening verification right now, is evaluating identity verification on your radar for Q1 or Q2?"]]],
+["Current process and trigger","Why now?","Use case, current workflow",[["Trigger","What prompted you to look into identity verification right now: new market expansion, regulatory pressure, or friction in your current flow?"],["Current process","How are you verifying users today: in-house, a manual review team, or an existing vendor?"]]],
+["Pain and friction","Ask the next question","Pain points",[["Where it hurts","Where does it hurt most right now: good users dropping off during sign-up, manual review costs, or synthetic and deepfake fraud slipping through?"],["If they use a vendor","What's working well with them, and what's the gap that made you reach out?"]]],
+["Scale, geography and compliance","EMEA qualification","Regions served, annual volume",[["Markets and volume","Which EMEA markets are you verifying users across, and what annual verification volume are you projecting over the next 12 months?"],["Data and privacy","Do you have strict local data-residency or privacy constraints, like GDPR or national banking rules, that we need to factor in?"]]],
+["Stakeholders, timeline and budget","Close on a next step","Stakeholders, budget context, timeline",[["Timeline","When are you ideally targeting go-live?"],["Stakeholders","Besides yourself, who from Product, Risk or Compliance usually weighs in on a decision like this?"],["Budget","Have you already allocated budget for this, or are you currently benchmarking options?"]]]];
+$("#flowlist").innerHTML=S.map((s,i)=>`<li><b>${i+1} · ${esc(s[0])}</b>${esc(s[2])}</li>`).join("");
+$("#stages").innerHTML=S.map((s,i)=>`<section class="stage"><h3><span class="n">${i+1}</span>${esc(s[0])} <small>${esc(s[1])}</small></h3><div class="qs">${s[3].map(q=>`<div class="card"><span class="when">${esc(q[0])}</span><p><q>${esc(q[1])}</q></p></div>`).join("")}</div></section>`).join("");
+/* CRM */
+const B=[["Lead","Lena Vogt · Brightpay (example)"],["Source","Website demo request"],["Status","Open",1],["Ownership check","Not done",1],["Use case","–",1],["Volume and region","–",1],["Stakeholders","–",1],["Last activity","19 days ago",1],["Next step","None",1]];
+const A=[["Lead","Lena Vogt · Brightpay (example)"],["Source","Website demo request"],["Status","Qualified, converted"],["Ownership check","No owner, no open opp, no Gong history, no parent"],["Use case","Expansion DE → ES, PL; 28% drop-off with current vendor"],["Volume and region","~450,000 a year, DACH + CEE"],["Stakeholders","VP Product, Head of Compliance, CFO"],["Last activity","Today: discovery logged within 15 min"],["Next step","Tailored demo Thu 11:00 CET"]];
+const dl=(sel,rows)=>{$(sel).innerHTML=rows.map(r=>`<dt>${esc(r[0])}</dt><dd class="${r[2]?"miss":""}">${esc(r[1])}</dd>`).join("")};dl("#before",B);dl("#after",A);
+$("#note").textContent=["Use case & trigger: consumer fintech expanding from Germany into Spain and Poland; current vendor has 28% onboarding drop-off.","Current stack: Onfido, plus manual back-office review for edge cases.","Volume & region: ~450,000 verifications a year across DACH + CEE.","Decision process & stakeholders: VP Product (champion), Head of Compliance (technical blocker), CFO signs above €50k.","Timeline & budget: target live date 15 March; Q1 budget approved.","Agreed next step: 30-min tailored demo booked with [AE name] + VP Product + Head of Compliance, Thursday 11:00 CET."].join("\n");
+$("#crmfigs").innerHTML=[["4","ownership checks"],["15 min","to log the note"],["6 in 14","touches before Nurture"],["0","open leads without a date"]].map(x=>`<div class="fig1"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+const U=[["Lumen Pay","Working","18 days ago","No next step","warn","Call + email today; offer a 15-min check-in"],["Vela Telecom","Nurture","45 days ago","Soft lead, downloaded report","warn","Re-engage with the AI fraud report angle"],["Kestrel Bank","Working","3 days ago","Existing account found","bad","Stop; add as contact, notify the account owner"],["Orbit Market","Open","2 days ago","Not contacted","bad","Respond now; past speed-to-lead"],["Fjord Gaming","Qualified","Today","None","ok","Handoff done"]];
+$("#audit tbody").innerHTML=U.map(u=>`<tr><td class="k" data-l="Lead">${esc(u[0])}</td><td data-l="Status">${esc(u[1])}</td><td data-l="Last touch">${esc(u[2])}</td><td data-l="Problem"><span class="tag ${u[4]}">${esc(u[3])}</span></td><td data-l="Action">${esc(u[5])}</td></tr>`).join("");
+/* product */
+$("#pfigs").innerHTML=[["3×","Gartner MQ Leader"],["~53%","more fraud caught in TrustGraph pilots"],["Oct 2026","TrustGraph launch"],["Nov 2026","Know Your Agent launch"]].map(x=>`<div class="fig1"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+const P=[["Identity verification","Core platform","Biometric and document verification for onboarding, with passive liveness and Deepsight against deepfakes and injected cameras. Leader in Gartner's Magic Quadrant three years running; privacy-first design for GDPR.","Onboarding, KYC, age checks"],["TrustGraph","Launched Oct 2026","A privacy-preserving network that shares anonymized fraud signals between institutions without sharing raw personal data. Pilot participants caught up to 53% more fraud.","Banks, fintechs, repeat and synthetic fraud"],["Know Your Agent","Launched Nov 2026","Ties each AI agent acting for a customer to a face-verified person and the limits they set. Five modules: Agent Detection, Agentic Identity, Agent Access Management, Agent Monitoring, Agent Audit.","Payments, agentic commerce"]];
+$("#prods").innerHTML=P.map(p=>`<div class="card"><span class="when">${esc(p[1])}</span><b class="big">${esc(p[0])}</b><p style="margin:0">${esc(p[2])}</p><div class="lis"><b>Raise it when:</b> ${esc(p[3])}</div></div>`).join("");
+const C=[["Onfido (Entrust)","Strong, established brand in Europe.","Incode: passive liveness with no gestures, Deepsight against injected cameras, and TrustGraph network signals on top of the check."],["Sumsub","Broad all-in-one KYC and AML suite popular with fintechs and crypto.","Incode: enterprise-grade biometrics and a Gartner Leader position, with reusable face authentication after onboarding."],["Jumio","Long-standing enterprise identity vendor.","Incode: fast passive verification, privacy-first design, and new agent verification with Know Your Agent."]];
+$("#cmp").innerHTML=C.map(c=>`<div class="card"><b class="big" style="font-family:'Schibsted Grotesk',sans-serif;font-size:18px">${esc(c[0])}</b><p style="margin:0;color:var(--mut);font-size:14px">${esc(c[1])}</p><p style="margin:0">${esc(c[2])}</p></div>`).join("");
+/* tabs */
+const V=["kpis","discovery","crm","product"];
+const show=()=>{let v=location.hash.slice(1);if(!V.includes(v))v="kpis";V.forEach(x=>{$("#v-"+x).hidden=x!==v});document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})};
+addEventListener("hashchange",show);show();
+}
+</script>
+</body>
+</html>
