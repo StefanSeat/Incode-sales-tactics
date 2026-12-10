@@ -103,6 +103,21 @@ section+section{margin-top:40px}
 .tool .ex b{font-size:13px;color:var(--acc)}
 .tool .ex p{margin:0}
 @media(max-width:900px){.tl{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--acc);padding-left:16px;gap:12px}.tl li{padding:0}.tl li::before{top:2px;left:-26px}.tool{grid-template-columns:1fr;gap:12px}}
+.lf{display:flex;flex-direction:column;gap:0;margin-bottom:32px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) 5em minmax(0,1fr);gap:0;align-items:center}
+.node{border-radius:14px;padding:12px 16px;font-size:14.5px;background:var(--acc-soft);border:1px solid transparent}
+.node b{display:block;font-family:"Schibsted Grotesk",sans-serif;font-size:16px;margin-bottom:2px}
+.node.dec{background:var(--bg);border:2px solid var(--acc)}
+.node.dec b::before{content:"? ";color:var(--acc)}
+.node.win{background:var(--acc);color:var(--bg)}
+.node.side{background:var(--soft);border:1px dashed var(--line)}
+.node .tool-t{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:var(--acc)}
+.node.win .tool-t{color:var(--bg)}
+.arr{font-size:12.5px;font-weight:600;color:var(--mut);text-align:center;white-space:nowrap}
+.arr::after{content:" →"}
+.down{grid-column:1;height:28px;display:flex;align-items:center;gap:8px;padding-left:24px;font-size:12.5px;font-weight:600;color:var(--mut);border-left:2px solid var(--acc);margin-left:24px}
+.diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.lrow{grid-template-columns:1fr}.arr{text-align:left;padding:6px 0 6px 24px}.arr::after{content:" ↓"}.lrow .side{margin-left:24px}.diff{grid-template-columns:1fr}}
 @media(max-width:900px){.prod,.cmp,.qs,.rules{grid-template-columns:1fr}}
 @media(max-width:900px){.lead,.cols,.rec{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:8px 8px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:500}.stack tr.grp td{display:block}.stack tr.grp td::before{content:none}.st{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.5em}.flow,.steps{grid-template-columns:1fr}dl{grid-template-columns:1fr}dt{border-bottom:0;padding-bottom:0}}
@@ -113,7 +128,7 @@ section+section{margin-top:40px}
 
 <header class="band"><div class="wrap top">
   <div><h1>Incode Inbound SDR</h1><p class="sub">Prep for the Inbound Sales Development Representative role, EMEA: KPIs, discovery, Salesforce hygiene, Incode's 2026 product line and the sales tools.</p></div>
-  <nav aria-label="Sections"><a href="#kpis" data-v="kpis">KPIs</a><a href="#discovery" data-v="discovery">Discovery</a><a href="#crm" data-v="crm">Salesforce</a><a href="#product" data-v="product">Product</a><a href="#tools" data-v="tools">Tools</a></nav>
+  <nav aria-label="Sections"><a href="#kpis" data-v="kpis">KPIs</a><a href="#flow" data-v="flow">Lead flow</a><a href="#discovery" data-v="discovery">Discovery</a><a href="#crm" data-v="crm">Salesforce</a><a href="#product" data-v="product">Product</a><a href="#tools" data-v="tools">Tools</a></nav>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -132,6 +147,17 @@ section+section{margin-top:40px}
   </div>
   <div class="scroll"><table class="stack" id="kpi"><thead><tr><th>KPI</th><th>Formula</th><th>2026 inbound benchmark</th><th>Why it matters at Incode</th></tr></thead><tbody></tbody></table></div>
   <p class="note" style="margin-top:10px">Benchmarks are commonly cited B2B SaaS inbound figures, not Incode's own targets. Ask the team what good looks like for EMEA.</p>
+</div>
+
+<div id="v-flow" hidden>
+  <div class="lead">
+    <div><h2>Inbound lead flow at Incode: check ownership, answer in 5 minutes, qualify before the AE</h2>
+    <p>Adapted from a standard self-serve inbound flow. Enterprise leads first go through an ownership check and an SDR discovery call, so the AE only gets qualified meetings, and every lead that doesn't convert ends in nurture with a reason, ready to be revived.</p></div>
+    <div class="figs" id="ffigs" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+  </div>
+  <div class="lf" id="lf" role="list" aria-label="Inbound lead flow"></div>
+  <section><h3 style="margin-bottom:12px">What changed from the standard flow</h3>
+  <div class="diff" id="diff"></div></section>
 </div>
 
 <div id="v-discovery" hidden>
@@ -180,7 +206,7 @@ section+section{margin-top:40px}
   <div class="lead">
     <div><h2>Four tools, one job: answer every inbound lead fast and hand the AE a qualified meeting</h2>
     <p>Salesforce is the record, ZoomInfo fills in who they are, Gong shows what's already been said and how calls go, and Outreach runs the follow-up. Here is a demo request moving through all four, then how I'd use each one day to day.</p></div>
-    <div class="figs" id="tfigs"></div>
+    <div class="figs" id="tfigs" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
   </div>
   <ol class="tl" id="tl"></ol>
   <div id="toolrows"></div>
@@ -226,6 +252,23 @@ const P=[["Identity verification","Core platform","Biometric and document verifi
 $("#prods").innerHTML=P.map(p=>`<div class="card"><span class="when">${esc(p[1])}</span><b class="big">${esc(p[0])}</b><p style="margin:0">${esc(p[2])}</p><div class="lis"><b>Raise it when:</b> ${esc(p[3])}</div></div>`).join("");
 const C=[["Onfido (Entrust)","Strong, established brand in Europe.","Incode: passive liveness with no gestures, Deepsight against injected cameras, and TrustGraph network signals on top of the check."],["Sumsub","Broad all-in-one KYC and AML suite popular with fintechs and crypto.","Incode: enterprise-grade biometrics and a Gartner Leader position, with reusable face authentication after onboarding."],["Jumio","Long-standing enterprise identity vendor.","Incode: fast passive verification, privacy-first design, and new agent verification with Know Your Agent."]];
 $("#cmp").innerHTML=C.map(c=>`<div class="card"><b class="big" style="font-family:'Schibsted Grotesk',sans-serif;font-size:18px">${esc(c[0])}</b><p style="margin:0;color:var(--mut);font-size:14px">${esc(c[1])}</p><p style="margin:0">${esc(c[2])}</p></div>`).join("");
+/* lead flow */
+$("#ffigs").innerHTML=[["< 5 min","first touch"],["6 in 14","touches if no answer"],["8","EMEA criteria"],["SQL","is the finish line"]].map(x=>`<div class="fig1"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+const LF=[
+["n","Lead arrives","Demo request, contact form, or content download (report, webinar).","Salesforce"],
+["d","Existing account or open opportunity?","Run the ownership check: account owner, open opps, parent and subsidiaries.","Salesforce · Gong","Yes","Route to the owner","Add as contact, log it, notify the AE. Don't create a duplicate."],
+["d","In EMEA and a possible fit?","Region, company type, real use case. Students, competitors and job seekers drop out here.","ZoomInfo","No","Re-route or disqualify","Send to the right region, or mark Disqualified with a reason code."],
+["n","SDR responds within 5 minutes","Call first, then a personalized email. Research is quick: company, region, current vendor.","Outreach · ZoomInfo"],
+["d","Do they book a discovery call?","Live answer, reply, or booking link.","Outreach","No","Demo-request sequence","6 touches over 14 days (call, email, LinkedIn). Still no? Nurture with a reason code."],
+["n","SDR discovery call","Cover the 8 EMEA criteria: use case, workflow, pain, regions, volume, stakeholders, budget, timeline.","Gong"],
+["d","Qualified?","Real need, enough volume, a timeline, and access to decision makers.","Salesforce","No","Nurture or disqualify","Reason code and a dated re-check. Revive on a trigger: funding, expansion, new regulation."],
+["n","Book the AE meeting and hand off","Discovery note logged within 15 minutes, Gong clip shared, invite with the right stakeholders.","Salesforce · Gong"],
+["d","Do they show up?","Confirm the day before with a short agenda.","Outreach","No","No-show sequence","Same-day call and email to rebook. No rebook after the sequence: nurture with reason."],
+["w","Success: AE accepts the SQL","The meeting counts when the AE accepts it as a qualified opportunity, not just when it's held.","Pipeline"]];
+$("#lf").innerHTML=LF.map((n,i)=>{const cls=n[0]==="d"?"node dec":n[0]==="w"?"node win":"node";const main=`<div class="${cls}" role="listitem"><b>${esc(n[1])}</b>${esc(n[2])}<br><span class="tool-t">${esc(n[3])}</span></div>`;
+ const row=n[4]?`<div class="lrow">${main}<div class="arr">${esc(n[4])}</div><div class="node side"><b>${esc(n[5])}</b>${esc(n[6])}</div></div>`:`<div class="lrow">${main}</div>`;
+ const down=i<LF.length-1?`<div class="down">${n[0]==="d"?(n[4]==="Yes"?"No":"Yes"):""}</div>`:"";return row+down}).join("");
+$("#diff").innerHTML=[["Ownership check first","The standard flow routes straight to the first free rep. At Incode, an existing account or open deal goes to its owner, so nobody steps on an AE."],["Fit check before effort","Non-EMEA, students and competitors are re-routed or disqualified early, with a reason code."],["Call and email, in 5 minutes","Not just an email: speed-to-lead with a live call first wins the conversation."],["SDR discovery before the AE","Enterprise buyers don't book straight into a demo. The SDR qualifies on the 8 EMEA criteria first."],["Success means AE-accepted","A held meeting isn't the finish line. The SQL accepted by the AE is."],["Every dead end has a reason and a revival","Nurture leads get a reason code and are revived on triggers, which is how the stalled queue turns into pipeline."]].map(d=>`<div class="card"><b>${esc(d[0])}</b><p style="margin:0">${esc(d[1])}</p></div>`).join("");
 /* tools */
 $("#tfigs").innerHTML=[["< 5 min","form fill to first touch"],["15 min","to log the call"],["6 in 14","touches before Nurture"],["4","tools, one record"]].map(x=>`<div class="fig1"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
 const TL=[["0:00","Salesforce","Demo request lands in my inbound queue; I run the ownership check."],["0:01","ZoomInfo","Enrich: company size, region, industry, current tech, and other stakeholders."],["0:02","Gong","Check past calls with the account so I don't repeat what a colleague said."],["0:03","Outreach","Call now; if no answer, the inbound sequence sends a tailored email and sets the next touches."],["0:15","Salesforce","Discovery note, status and next step logged; AE meeting booked and assigned."]];
@@ -237,7 +280,7 @@ const TO=[
 ["Outreach","Engagement: sequences and tasks that make sure no inbound lead is forgotten.",["Run a demo-request sequence: call within 5 minutes, tailored email, then call, LinkedIn and email over the next days.","Run a soft-lead re-engagement sequence: 6 touches over 14 days, then Nurture with a reason code.","Work the daily task list in order: overdue first, then today's calls, then emails.","Use templates and snippets for speed, but personalize the first lines for every lead.","Let replies and booked meetings stop the sequence automatically, and A/B test subject lines to improve reply rates.","Keep it synced with Salesforce so every touch is logged without double entry."],"Example","A form fill doesn't answer: Outreach drops them into the 14-day sequence. They reply on day 4, the sequence stops, and I book the AE demo from the reply."]];
 $("#toolrows").innerHTML=TO.map(t=>`<section class="tool"><div><h3>${esc(t[0])}</h3><p class="role">${esc(t[1])}</p></div><ul>${t[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="ex"><b>${esc(t[3])}</b><p>${esc(t[4])}</p></div></section>`).join("");
 /* tabs */
-const V=["kpis","discovery","crm","product","tools"];
+const V=["kpis","flow","discovery","crm","product","tools"];
 const show=()=>{let v=location.hash.slice(1);if(!V.includes(v))v="kpis";V.forEach(x=>{$("#v-"+x).hidden=x!==v});document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})};
 addEventListener("hashchange",show);show();
 }
